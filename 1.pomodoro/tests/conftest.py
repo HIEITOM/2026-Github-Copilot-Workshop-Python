@@ -44,3 +44,27 @@ def mock_datetime(monkeypatch):
     
     mock_dt = MockDatetime()
     return mock_dt
+
+
+@pytest.fixture
+def flask_app():
+    """Flask テスト用アプリケーション"""
+    from app import create_app
+    
+    app = create_app('testing')
+    app.config['TESTING'] = True
+    
+    return app
+
+
+@pytest.fixture
+def flask_client(flask_app):
+    """Flask テスト用クライアント"""
+    return flask_app.test_client()
+
+
+@pytest.fixture
+def app_context(flask_app):
+    """Flask アプリケーションコンテキスト"""
+    with flask_app.app_context():
+        yield flask_app

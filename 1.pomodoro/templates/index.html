@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポモドーロタイマー</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- メインカード -->
+        <div class="card">
+            <!-- タイトル -->
+            <h1>ポモドーロタイマー</h1>
+            
+            <!-- セッションタイプ表示 -->
+            <div class="session-type" id="sessionType">作業中</div>
+            
+            <!-- タイマー表示 -->
+            <div class="timer-display">
+                <div class="timer-circle">
+                    <svg width="200" height="200">
+                        <!-- 背景の円 -->
+                        <circle cx="100" cy="100" r="90" fill="none" stroke="#e0e0e0" stroke-width="8"></circle>
+                        <!-- 進捗の円 -->
+                        <circle id="progressCircle" cx="100" cy="100" r="90" fill="none" stroke="#6366f1" 
+                                stroke-width="8" stroke-dasharray="565" stroke-dashoffset="565"
+                                transform="rotate(-90 100 100)"></circle>
+                    </svg>
+                    <!-- タイマー数字 -->
+                    <div class="timer-text" id="timerDisplay">25:00</div>
+                </div>
+            </div>
+            
+            <!-- コントロールボタン -->
+            <div class="controls">
+                <button id="startBtn" class="btn btn-primary">開始</button>
+                <button id="resetBtn" class="btn btn-secondary">リセット</button>
+            </div>
+            
+            <!-- 統計情報パネル -->
+            <div class="stats-panel">
+                <h3>今日の進捗</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="completedSessions">0</div>
+                        <div class="stat-label">完了</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalMinutes">0</div>
+                        <div class="stat-label">集中時間</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ステータスメッセージ -->
+            <div id="message" class="message hidden"></div>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
